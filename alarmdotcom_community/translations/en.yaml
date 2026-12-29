@@ -1,4 +1,13 @@
 configuration:
+  application_id:
+    name: Discord application ID
+    description: Optional. If supplied, the bot must match this application.
+  repositories:
+    name: Public GitHub repositories
+    description: Comma-separated owner/repo pairs. Add up to five, or fewer at short intervals.
+  mirror_releases:
+    name: Combine mirrored releases
+    description: Use only when all listed repositories publish the same versions. Equal tags will announce once.
   bot_token:
     name: Discord bot token
     description: Enter only in this private field. Keep backups secure.

@@ -11,16 +11,16 @@ jobs:
         with:
           persist-credentials: false
       - name: Build the app
-        run: docker build -t alarm-community:test alarmdotcom_community
+        run: docker build -t github-discord:test alarmdotcom_community
       - name: Run offline tests inside the built image
         run: |
-          docker run --rm --network none -v "$PWD/alarmdotcom_community/test_bot.py:/app/test_bot.py:ro" alarm-community:test python -m unittest -v
+          docker run --rm --network none -v "$PWD/alarmdotcom_community/test_bot.py:/app/test_bot.py:ro" github-discord:test python -m unittest -v
       - name: Verify configuration and load Discord commands without connecting
         run: |
-          docker run --rm --network none -i alarm-community:test python - <<'PY'
+          docker run --rm --network none -i github-discord:test python - <<'PY'
           import json
           from unittest.mock import patch
-          with patch('pathlib.Path.read_text',return_value=json.dumps(dict(live=False,interval_minutes=10))), patch('sqlite3.connect'):
+          with patch('pathlib.Path.read_text',return_value=json.dumps(dict(live=False,interval_minutes=10,repositories="sample/project"))), patch('sqlite3.connect'):
               import bot
               assert {cmd.name for cmd in bot.tree.get_commands()} == {'support','releases'}
           PY
@@ -31,5 +31,5 @@ jobs:
           rm package/alarmdotcom_community/test_bot.py
       - uses: actions/upload-artifact@v4
         with:
-          name: alarmdotcom-community-local
+          name: github-discord-local
           path: package/

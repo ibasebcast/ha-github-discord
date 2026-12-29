@@ -1,18 +1,33 @@
-# Alarmdotcom HA Community 1.0.0
+# Set up GitHub to Discord
 
-For the dedicated Alarmdotcom HA Community Discord application (1587302483221553265). No Home Assistant API, camera or alarm access is requested. Requires outbound HTTPS and Discord Gateway connectivity. Supported platforms are amd64 and aarch64.
+## 1. Connect your bot
 
-## Local installation
+Create a dedicated app in the [Discord Developer Portal](https://discord.com/developers/applications) or use your existing dedicated bot. Install it on your server with the bot and applications.commands scopes. Grant View Channels and Send Messages for the intended text channels. Restrict other channels through Discord permissions. Leave Administrator and privileged intents off.
 
-1. Extract the ZIP. Copy the entire alarmdotcom_community folder into the Home Assistant /addons directory, so /addons/alarmdotcom_community/config.yaml exists. Do not place it in custom_components. The root repository.yaml is only for hosting as a repository.
-2. In Settings → Apps, open the app store, check for updates and refresh. Find Alarmdotcom HA Community under Local apps and Install. Allow time for the first Docker build.
-3. Use the Discord developer portal Bot page for this application. If a token was never saved, Reset Token invalidates the previous token. Enter the token only in the private app configuration field. Do not put it into chats, logs, screenshots or Git. Treat HA backups as sensitive.
-4. Keep live posting off. Set the three text channel names or IDs and start. In preview, the log lists visible text channels and the server ID for the uniquely named Alarmdotcom Home Assistant server. For a renamed server enter its ID manually. If a destination is missing, fix the name or permissions and restart. The bot needs View Channels and Send Messages in the chosen channels. Keep Administrator off. Restrict other channels using Discord permission overrides.
-5. Confirm the three destinations in the log, then use their numeric IDs to prevent name changes from rerouting posts. Enter the server ID. When ready, enable live posting, save, restart and verify all four GitHub checks. Enable Start on boot. In Discord try /support and /releases. Their responses are private. The dedicated app replaces its server-specific command list on live startup.
-6. To stop notifications, stop the app. Preview mode uses separate history. Existing commands may remain listed in Discord when the bot is offline.
+Enter the bot token only in the Home Assistant app configuration. Protect backups and keep credentials out of issues, screenshots and repository files. A token reset invalidates the previous value. The optional application ID checks that you supplied the intended bot token.
 
-## Behavior and recovery
+## 2. Choose repositories and channels
 
-Checks public releases and issue/PR activity in pyalarmdotcom/alarmdotcom and ibasebcast/ha-alarmdotcom every 10 minutes by default. First successful check per feed and mode silently records existing entries. A release tag shared by both repositories announces once. Issue and PR messages include only links, numbers, state and comment counts. No issue text or mentions are forwarded. Preview logs new activity without posting. Discord reconnects automatically during normal connection interruptions. After configuration errors, correct settings and restart.
+In Configuration enter one to five comma-separated public GitHub repositories as owner/repo. For example, to follow the two Alarm.com projects enter:
 
-History is stored in /data. Polling captures the latest 100 entries per feed and can combine changes or miss very busy periods. A crash just after delivery can repeat a message. After a long outage check pending updates before restarting live mode. This is a community notification tool, independent of alarm monitoring.
+```text
+pyalarmdotcom/alarmdotcom, ibasebcast/ha-alarmdotcom
+```
+
+Enable **Combine mirrored releases** for that pair. For independent projects leave it off. A mirrored release is announced once per channel type and tag, ignoring an initial v before digits. The first repository seen supplies the link. Changing this setting can establish a new silent baseline.
+
+Choose text channel names or numeric IDs. The defaults are announcements, beta-testing and github-updates. You can use the same channel for all three. The interval is 5–60 minutes, with at least two minutes per repository to limit unauthenticated GitHub requests. Other clients sharing your IP can also consume the rate limit.
+
+## 3. Preview, then go live
+
+Leave live posting off. Start the app. Preview can discover the server if your bot belongs to exactly one server. Otherwise enter the numeric server ID. Check the app log for the server and visible channels. Logs contain channel names and IDs, so redact them before sharing. Correct missing channels or permissions and restart if needed.
+
+Enter the verified server ID, preferably use channel IDs, enable live posting, save and restart. Enable Start on boot. Try /support and /releases in Discord. Live startup syncs this dedicated application's server command list, replacing other server commands for the same application. Stop the app to pause delivery. Commands can remain listed when offline.
+
+## Delivery limits
+
+Each mode has separate persistent history. First check per feed records existing items silently. Subsequent checks consider up to 100 recent items per feed. Rapid updates may be combined or missed. A crash between delivery and recording can repeat a message. Draft releases are excluded. GitHub pre-releases and tags ending in b followed by digits use the beta channel. Supported tags start with a letter, digit or underscore, followed by letters, digits, underscores, dots, slashes, plus signs or hyphens, up to 121 characters.
+
+## Upgrading from 1.0.0
+
+Stop the old instance before installing from another source. Set repositories explicitly using the example above and enable mirrored releases for the original behavior. Check the server ID and preview before enabling live mode. Local and repository installs may have separate settings and history. The original internal slug is retained. The bot never requires access to alarm devices.
