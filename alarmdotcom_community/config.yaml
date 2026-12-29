@@ -1,0 +1,24 @@
+name: Alarmdotcom HA Community
+version: "1.0.0"
+slug: alarmdotcom_community
+description: Discord announcements and support commands for both Alarm.com Home Assistant repositories.
+arch: [amd64, aarch64]
+startup: application
+boot: auto
+init: false
+options:
+  bot_token: ""
+  server_id: ""
+  stable_channel: "announcements"
+  beta_channel: "beta-testing"
+  updates_channel: "github-updates"
+  live: false
+  interval_minutes: 10
+schema:
+  bot_token: password
+  server_id: str
+  stable_channel: str
+  beta_channel: str
+  updates_channel: str
+  live: bool
+  interval_minutes: int(5,60)

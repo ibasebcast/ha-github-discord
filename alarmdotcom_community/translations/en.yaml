@@ -1,0 +1,22 @@
+configuration:
+  bot_token:
+    name: Discord bot token
+    description: Enter only in this private field. Keep backups secure.
+  server_id:
+    name: Discord server ID
+    description: Leave blank in preview to discover the server. Required for live mode.
+  stable_channel:
+    name: Stable releases
+    description: Exact text channel name or numeric ID.
+  beta_channel:
+    name: Beta testing
+    description: Exact text channel name or numeric ID.
+  updates_channel:
+    name: Issue and pull request updates
+    description: Exact text channel name or numeric ID.
+  live:
+    name: Enable live posting and commands
+    description: Leave off to preview in the app log. Enable only after verifying destinations.
+  interval_minutes:
+    name: GitHub check interval in minutes
+    description: Choose 5 to 60 minutes.
